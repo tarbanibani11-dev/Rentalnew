@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#D4AF37"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>LuxRent — Premium Car Rental</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#D4AF37;--gold-light:#F0D060;--gold-dark:#A88B1E;--black:#0A0A0A;--dark:#111318;--dark2:#1A1D25;--dark3:#222632;--gray:#888;--white:#fff}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;transition:all .4s}
+nav.scrolled{background:rgba(10,10,10,.88);backdrop-filter:blur(20px);padding:12px 60px;border-bottom:1px solid rgba(212,175,55,.15)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--gold);letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:.8px;text-transform:uppercase;transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--gold);color:var(--black);border:none;border-radius:3px;padding:10px 24px;font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,175,55,.35)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80');background-size:cover;background-position:center;animation:hZoom 18s ease-in-out infinite alternate}
+@keyframes hZoom{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+.hero-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(0,0,0,.82) 0%,rgba(10,10,10,.68) 50%,rgba(0,0,0,.84) 100%)}
+.hero-content{position:relative;z-index:2;max-width:820px;animation:fadeUp .8s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{display:inline-block;border:1px solid rgba(212,175,55,.45);color:var(--gold);font-size:.7rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:8px 22px;border-radius:2px;margin-bottom:28px;background:rgba(212,175,55,.06)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.5);margin-bottom:20px}
+.hero h1 em{font-style:italic;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(.95rem,2vw,1.12rem);color:rgba(255,255,255,.7);line-height:1.8;max-width:540px;margin:0 auto 42px;font-weight:300}
+.hero-btns{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--black);border:none;border-radius:3px;padding:16px 38px;font-family:'Poppins',sans-serif;font-size:.84rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .3s;box-shadow:0 0 30px rgba(212,175,55,.28)}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,175,55,.5)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.38);border-radius:3px;padding:15px 36px;font-family:'Poppins',sans-serif;font-size:.84rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.38);font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(212,175,55,.8),transparent);animation:sAnim 2s ease-in-out infinite}
+@keyframes sAnim{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* STATS */
+.stats{background:var(--dark2);border-top:1px solid rgba(212,175,55,.1);border-bottom:1px solid rgba(212,175,55,.1);padding:40px 60px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:20px}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:.76rem;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:6px}
+
+/* SECTION COMMONS */
+section{padding:100px 60px}
+.sec-label{font-size:.7rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--white);margin-bottom:16px;line-height:1.25}
+.sec-sub{color:var(--gray);font-size:.93rem;line-height:1.8;max-width:520px;font-weight:300}
+.sec-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:22px 0}
+
+/* FLEET */
+.fleet{background:var(--dark)}
+.fleet-hdr{text-align:center;margin-bottom:60px}
+.fleet-hdr .sec-divider{margin:22px auto}
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px;max-width:1400px;margin:0 auto}
+.car-card{background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:5px;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.car-card:hover{transform:translateY(-8px);border-color:rgba(212,175,55,.28);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.car-img-wrap{overflow:hidden;height:220px;position:relative}
+.car-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
+.car-card:hover .car-img-wrap img{transform:scale(1.07)}
+.car-cat{position:absolute;top:14px;left:14px;background:rgba(212,175,55,.9);color:var(--black);font-size:.6rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:2px}
+.car-info{padding:24px 24px 26px}
+.car-name{font-family:'Playfair Display',serif;font-size:1.32rem;font-weight:700;color:var(--white);margin-bottom:8px}
+.car-desc{font-size:.8rem;color:var(--gray);line-height:1.7;margin-bottom:18px;font-weight:300}
+.car-specs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.spec-item{display:flex;align-items:center;gap:5px;font-size:.73rem;color:rgba(255,255,255,.48)}
+.car-footer{display:flex;align-items:center;justify-content:space-between}
+.price-amount{font-size:1.28rem;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif}
+.price-unit{font-size:.7rem;color:var(--gray);margin-top:2px}
+.btn-sewa{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:3px;padding:10px 22px;font-family:'Poppins',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:all .28s}
+.btn-sewa:hover{background:var(--gold);color:var(--black);box-shadow:0 0 20px rgba(212,175,55,.4)}
+.btn-sewa:active{transform:scale(.97)}
+
+/* WHY */
+.why{background:var(--dark2);border-top:1px solid rgba(212,175,55,.08)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1200px;margin:0 auto;align-items:center}
+.why-features{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.why-item{padding:26px 22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:4px;transition:border-color .3s,background .3s}
+.why-item:hover{border-color:rgba(212,175,55,.22);background:rgba(212,175,55,.04)}
+.why-icon{width:42px;height:42px;background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(212,175,55,.04));border:1px solid rgba(212,175,55,.18);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.why-item h4{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:8px}
+.why-item p{font-size:.78rem;color:var(--gray);line-height:1.7;font-weight:300}
+.why-visual{position:relative;border-radius:4px;overflow:hidden;height:520px}
+.why-visual img{width:100%;height:100%;object-fit:cover;filter:brightness(.85);transition:transform .6s;display:block}
+.why-visual:hover img{transform:scale(1.04)}
+.why-badge{position:absolute;bottom:28px;left:28px;background:rgba(10,10,10,.85);backdrop-filter:blur(16px);border:1px solid rgba(212,175,55,.28);border-radius:4px;padding:16px 22px}
+.why-badge .num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold)}
+.why-badge .lbl{font-size:.73rem;color:var(--gray);margin-top:2px}
+
+/* TESTIMONIALS */
+.testi{background:var(--dark)}
+.testi-hdr{text-align:center;margin-bottom:56px}
+.testi-hdr .sec-divider{margin:22px auto}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1200px;margin:0 auto}
+.testi-card{background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:4px;padding:30px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.testi-card:hover{border-color:rgba(212,175,55,.18);transform:translateY(-4px)}
+.testi-card::before{content:'\201C';position:absolute;top:14px;right:20px;font-size:5.5rem;font-family:'Playfair Display',serif;color:rgba(212,175,55,.07);line-height:1}
+.testi-stars{color:var(--gold);font-size:.88rem;margin-bottom:16px;letter-spacing:2px}
+.testi-text{font-size:.86rem;color:rgba(255,255,255,.7);line-height:1.85;font-weight:300;margin-bottom:22px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid rgba(212,175,55,.28);flex-shrink:0}
+.testi-avatar img{width:100%;height:100%;object-fit:cover}
+.testi-name{font-size:.86rem;font-weight:600;color:var(--white)}
+.testi-role{font-size:.72rem;color:var(--gold);margin-top:2px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{background:var(--dark2);border:1px solid rgba(212,175,55,.2);border-radius:6px;width:100%;max-width:510px;max-height:90vh;overflow-y:auto;transform:translateY(28px) scale(.97);transition:transform .35s cubic-bezier(.4,0,.2,1);scrollbar-width:thin;scrollbar-color:var(--gold-dark) transparent}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:24px 28px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.modal-hdr h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white)}
+.modal-close{width:32px;height:32px;background:rgba(255,255,255,.06);border:none;border-radius:4px;color:var(--gray);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:rgba(255,255,255,.12);color:var(--white)}
+.modal-body{padding:26px 28px 28px}
+.modal-car-info{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:14px 16px;margin-bottom:24px}
+.modal-car-info img{width:78px;height:54px;object-fit:cover;border-radius:3px;flex-shrink:0}
+.modal-car-name{font-size:.93rem;font-weight:600;color:var(--white)}
+.modal-car-rate{font-size:.78rem;color:var(--gold);margin-top:4px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px}
+.form-group input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:12px 15px;color:var(--white);font-family:'Poppins',sans-serif;font-size:.88rem;outline:none;transition:border-color .25s,background .25s}
+.form-group input:focus{border-color:var(--gold);background:rgba(212,175,55,.04)}
+.form-group input::placeholder{color:rgba(255,255,255,.22)}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.4)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.total-box{background:linear-gradient(135deg,rgba(212,175,55,.1),rgba(212,175,55,.04));border:1px solid rgba(212,175,55,.2);border-radius:4px;padding:16px 20px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between}
+.total-label{font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.8px;text-transform:uppercase}
+.total-value{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--gold)}
+.btn-confirm{width:100%;background:var(--gold);color:var(--black);border:none;border-radius:4px;padding:15px;font-family:'Poppins',sans-serif;font-size:.86rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .28s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 20px rgba(212,175,55,.22)}
+.btn-confirm:hover{background:var(--gold-light);box-shadow:0 8px 28px rgba(212,175,55,.42);transform:translateY(-1px)}
+.btn-confirm:active{transform:scale(.98)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid rgba(212,175,55,.12);padding:70px 60px 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:46px;max-width:1200px;margin:0 auto 56px}
+.footer-brand p{font-size:.8rem;color:var(--gray);line-height:1.8;font-weight:300;max-width:270px;margin-top:16px}
+.footer-social{display:flex;gap:10px;margin-top:22px}
+.social-link{width:34px;height:34px;border:1px solid rgba(212,175,55,.18);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--gray);transition:all .25s}
+.social-link:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.08)}
+.footer-col h4{font-size:.76rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);margin-bottom:18px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{color:var(--gray);text-decoration:none;font-size:.81rem;font-weight:300;transition:color .25s}
+.footer-col ul li a:hover{color:var(--gold)}
+.contact-item{display:flex;align-items:flex-start;gap:10px;color:var(--gray);font-size:.8rem;font-weight:300;line-height:1.65;margin-bottom:10px}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,.06);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.32);font-weight:300}
+.footer-copy span{color:var(--gold)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;z-index:2000;background:var(--dark2);border:1px solid rgba(212,175,55,.28);border-radius:4px;padding:13px 22px;color:var(--white);font-size:.82rem;font-weight:500;box-shadow:0 10px 28px rgba(0,0,0,.4);transform:translateX(120%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.toast.show{transform:translateX(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){section{padding:80px 30px}nav,nav.scrolled{padding:16px 30px}.stats{padding:36px 30px}.why-grid{grid-template-columns:1fr;gap:50px}.why-visual{height:380px}.testi-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:34px}}
+@media(max-width:768px){nav{padding:14px 20px !important}.nav-links{display:none}.hero h1{font-size:2.8rem}.stats{grid-template-columns:1fr 1fr;gap:16px}.cars-grid{grid-template-columns:1fr}.why-features{grid-template-columns:1fr}.testi-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}.form-row{grid-template-columns:1fr}section{padding:70px 20px}}
+@media(max-width:480px){.hero-btns{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17H5l-2-6h18l-2 6Z"/><path d="M5 17v2"/><path d="M19 17v2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M4 11 6 5h12l2 6"/></svg>
+    LUXRENT
+  </div>
+  <div class="nav-links">
+    <a href="#fleet">Armada</a>
+    <a href="#why">Keunggulan</a>
+    <a href="#testi">Testimoni</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Sewa Sekarang</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Premium Car Rental — Est. 2018</span>
+    <h1>Luxury Car<br/><em>Rental Experience</em></h1>
+    <p>Rasakan kenyamanan dan kemewahan dalam setiap perjalanan Anda. Armada terbaik dengan layanan tak tertandingi.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Lihat Armada Kami</button>
+      <button class="btn-outline" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">Kenapa Kami?</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="reveal"><div class="stat-num">150+</div><div class="stat-label">Unit Armada</div></div>
+  <div class="reveal"><div class="stat-num">8K+</div><div class="stat-label">Pelanggan Puas</div></div>
+  <div class="reveal"><div class="stat-num">7</div><div class="stat-label">Tahun Pengalaman</div></div>
+  <div class="reveal"><div class="stat-num">24/7</div><div class="stat-label">Layanan Aktif</div></div>
+</div>
+
+<!-- FLEET -->
+<section class="fleet" id="fleet">
+  <div class="fleet-hdr reveal">
+    <span class="sec-label">Koleksi Kami</span>
+    <h2 class="sec-title">Pilih Armada Anda</h2>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Dari MPV keluarga hingga sedan mewah — setiap kendaraan dirawat dengan standar premium tertinggi.</p>
+  </div>
+  <div class="cars-grid" id="carsGrid"></div>
+</section>
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-grid">
+    <div>
+      <span class="sec-label reveal">Keunggulan Kami</span>
+      <h2 class="sec-title reveal">Mengapa Memilih LuxRent?</h2>
+      <div class="sec-divider reveal"></div>
+      <p class="sec-sub reveal">Kami bukan sekadar rental mobil. Kami menghadirkan pengalaman perjalanan yang tak terlupakan dengan standar layanan kelas dunia.</p>
+      <div class="why-features">
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
+          <h4>Armada Terawat</h4>
+          <p>Setiap unit diperiksa dan dirawat secara berkala oleh mekanik bersertifikat kami.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4>Driver Profesional</h4>
+          <p>Pengemudi terlatih, berpengalaman, dan berpenampilan rapi untuk kesan terbaik.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h4>Harga Transparan</h4>
+          <p>Tidak ada biaya tersembunyi. Semua sudah termasuk dalam harga yang kami tawarkan.</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h4>Layanan 24 Jam</h4>
+          <p>Tim dukungan kami siap membantu kapan saja, termasuk di tengah malam sekalipun.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80" alt="Luxury Car Interior"/>
+      <div class="why-badge">
+        <div class="num">4.9 ★</div>
+        <div class="lbl">Rating Pelanggan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testi">
+  <div class="testi-hdr reveal">
+    <span class="sec-label">Testimoni</span>
+    <h2 class="sec-title">Kata Pelanggan Kami</h2>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Pengalaman sewa mobil terbaik yang pernah saya rasakan. Alphard-nya bersih sempurna, driver sangat profesional dan tepat waktu. Dijamin balik lagi!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt=""/></div>
+        <div><div class="testi-name">Budi Santoso</div><div class="testi-role">CEO, PT Maju Bersama</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Sewa BMW 5 Series untuk acara pernikahan saya. Tampilannya luar biasa, kondisi mobil sangat prima. Harga juga sangat worth it untuk kualitas sebegini!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt=""/></div>
+        <div><div class="testi-name">Sari Indrawati</div><div class="testi-role">Pengusaha, Bali</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Responsif banget, proses pemesanan mudah via WhatsApp. Fortuner-nya kece abis buat road trip. Pelayanan 24 jam benar-benar terasa manfaatnya."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt=""/></div>
+        <div><div class="testi-name">Reza Firmansyah</div><div class="testi-role">Content Creator, Jakarta</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="kontak">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17H5l-2-6h18l-2 6Z"/><path d="M5 17v2"/><path d="M19 17v2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M4 11 6 5h12l2 6"/></svg>
+        LUXRENT
+      </div>
+      <p>Menghadirkan pengalaman berkendara premium dengan armada mewah dan layanan tak tertandingi di Jakarta dan Bali.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" class="social-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#fleet">Armada Kami</a></li>
+        <li><a href="#why">Keunggulan</a></li>
+        <li><a href="#testi">Testimoni</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <ul>
+        <li><a href="#">Sewa Harian</a></li>
+        <li><a href="#">Sewa Mingguan</a></li>
+        <li><a href="#">Dengan Driver</a></li>
+        <li><a href="#">Corporate Rental</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <div class="contact-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Jl. Sudirman Kav. 52, Jakarta Selatan</span></div>
+      <div class="contact-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.39 16l.53.92z"/></svg><span>+62 831 5964 4064</span></div>
+      <div class="contact-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f39b969f9f9cb39f868b81969d87dd909cdd9a97">[email&#160;protected]</a></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 <span>Luxury Rent Car</span>. All Rights Reserved.</div>
+    <div class="footer-copy">Crafted with <span>♦</span> for Premium Experience</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-hdr">
+      <h3>Konfirmasi Pemesanan</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-car-info">
+        <img id="mImg" src="" alt=""/>
+        <div>
+          <div class="modal-car-name" id="mName"></div>
+          <div class="modal-car-rate" id="mRate"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Tanggal Mulai</label><input type="date" id="iDate" oninput="calc()"/></div>
+        <div class="form-group"><label>Jumlah Hari</label><input type="number" id="iDays" min="1" value="1" oninput="calc()"/></div>
+      </div>
+      <div class="form-group"><label>Nama Pemesan</label><input type="text" id="iName" placeholder="Masukkan nama lengkap Anda"/></div>
+      <div class="total-box">
+        <span class="total-label">Total Estimasi</span>
+        <span class="total-value" id="mTotal">Rp0</span>
+      </div>
+      <button class="btn-confirm" onclick="confirmOrder()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 32 32" fill="black"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.738 5.49 2.027 7.8L0 32l8.418-2.004A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.78-1.854l-.486-.288-5.003 1.19 1.215-4.861-.315-.503A13.27 13.27 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.274-9.903c-.398-.2-2.352-1.16-2.717-1.292-.364-.132-.63-.2-.895.2-.265.398-1.028 1.292-1.26 1.558-.232.265-.464.3-.862.1-.398-.2-1.68-.619-3.2-1.974-1.183-1.055-1.981-2.357-2.213-2.755-.232-.398-.025-.614.174-.813.179-.179.398-.464.597-.696.2-.232.265-.398.398-.664.132-.265.066-.497-.033-.696-.1-.2-.895-2.157-1.226-2.953-.323-.773-.65-.668-.895-.68l-.763-.013c-.265 0-.696.1-1.06.497-.364.398-1.393 1.36-1.393 3.316s1.426 3.846 1.625 4.112c.2.265 2.807 4.285 6.8 6.01.95.41 1.692.655 2.27.838.954.303 1.822.26 2.509.158.765-.114 2.352-.962 2.684-1.89.332-.928.332-1.724.232-1.89-.1-.165-.364-.265-.763-.464z"/></svg>
+        Konfirmasi & Chat WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const cars=[
+  {id:1,name:'Toyota Avanza',cat:'MPV Keluarga',price:350000,img:'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=700&q=80',desc:'MPV andalan keluarga Indonesia dengan interior luas, nyaman, dan efisien. Pilihan terbaik untuk perjalanan bersama.',seats:7,fuel:'Bensin',trans:'Manual / AT'},
+  {id:2,name:'Toyota Innova',cat:'Premium MPV',price:550000,img:'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=700&q=80',desc:'Kenyamanan premium dalam balutan desain modern. Cocok untuk perjalanan keluarga dan bisnis jarak jauh.',seats:7,fuel:'Diesel/Bensin',trans:'AT'},
+  {id:3,name:'Honda Brio',cat:'City Car',price:300000,img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&q=80',desc:'Lincah di perkotaan, irit bahan bakar, dan mudah parkir. Pilihan cerdas untuk mobilitas urban Anda.',seats:5,fuel:'Bensin',trans:'AT'},
+  {id:4,name:'Mitsubishi Pajero Sport',cat:'Premium SUV',price:900000,img:'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=80',desc:'Tangguh di segala medan, bertenaga besar, dan tampil gagah. Ideal untuk petualangan dan perjalanan off-road.',seats:7,fuel:'Diesel',trans:'AT'},
+  {id:5,name:'Toyota Fortuner',cat:'SUV Premium',price:850000,img:'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=700&q=80',desc:'Kombinasi sempurna antara kemewahan dan ketangguhan. Dominasi setiap jalanan dengan percaya diri.',seats:7,fuel:'Diesel',trans:'AT'},
+  {id:6,name:'Toyota Alphard',cat:'Luxury Van',price:2500000,img:'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=700&q=80',desc:'Raja kemewahan di kelasnya. Interior executive yang megah untuk perjalanan bisnis dan keluarga eksklusif.',seats:7,fuel:'Bensin',trans:'AT'},
+  {id:7,name:'BMW 5 Series',cat:'Executive Sedan',price:3000000,img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=80',desc:'Performa sporty bertemu kemewahan sejati. Setiap detail dirancang untuk memberikan pengalaman berkendara terbaik.',seats:5,fuel:'Bensin',trans:'AT'},
+  {id:8,name:'Mercedes-Benz E-Class',cat:'Ultra Luxury',price:3500000,img:'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700&q=80',desc:'Puncak kemewahan Jerman. Teknologi terdepan, kabin yang tenang, dan prestise yang tak tertandingi.',seats:5,fuel:'Bensin',trans:'AT'},
+];
+
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+let cur=null;
+
+/* BUILD CARDS */
+function buildCars(){
+  const g=document.getElementById('carsGrid');
+  cars.forEach((c,i)=>{
+    const el=document.createElement('div');
+    el.className='car-card reveal';
+    el.style.transitionDelay=(i%4)*.08+'s';
+    el.innerHTML=`
+      <div class="car-img-wrap">
+        <img src="${c.img}" alt="${c.name}" loading="lazy"/>
+        <span class="car-cat">${c.cat}</span>
+      </div>
+      <div class="car-info">
+        <h3 class="car-name">${c.name}</h3>
+        <p class="car-desc">${c.desc}</p>
+        <div class="car-specs">
+          <div class="spec-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${c.seats} Kursi</div>
+          <div class="spec-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a4 4 0 0 0 4 4h9a5 5 0 0 0 1.8-9.7A7 7 0 1 0 5.2 11.3A4 4 0 0 0 3 15z"/></svg>${c.fuel}</div>
+          <div class="spec-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83"/></svg>${c.trans}</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price"><div class="price-amount">${rp(c.price)}</div><div class="price-unit">per hari</div></div>
+          <button class="btn-sewa" onclick="openModal(${c.id})">Sewa Sekarang</button>
+        </div>
+      </div>`;
+    g.appendChild(el);
+  });
+}
+
+/* MODAL */
+function openModal(id){
+  cur=cars.find(c=>c.id===id);
+  if(!cur)return;
+  document.getElementById('mImg').src=cur.img;
+  document.getElementById('mName').textContent=cur.name;
+  document.getElementById('mRate').textContent=rp(cur.price)+' / hari';
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('iDate').min=today;
+  document.getElementById('iDate').value=today;
+  document.getElementById('iDays').value=1;
+  document.getElementById('iName').value='';
+  calc();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function calc(){
+  if(!cur)return;
+  const d=Math.max(1,parseInt(document.getElementById('iDays').value)||1);
+  document.getElementById('iDays').value=d;
+  document.getElementById('mTotal').textContent=rp(cur.price*d);
+}
+
+function confirmOrder(){
+  const name=document.getElementById('iName').value.trim();
+  const date=document.getElementById('iDate').value;
+  const days=parseInt(document.getElementById('iDays').value)||1;
+  if(!name){showToast('Mohon isi nama pemesan Anda');return;}
+  if(!date){showToast('Mohon pilih tanggal mulai sewa');return;}
+  const total=cur.price*days;
+  const df=new Date(date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const msg=`Halo kak, saya ingin sewa:\n🚘 ${cur.name}\n👤 Nama: ${name}\n📅 Tanggal mulai: ${df}\n⏳ Durasi: ${days} hari\n💰 Total harga: ${rp(total)}`;
+  window.open('https://wa.me/6283159644064?text='+encodeURIComponent(msg),'_blank');
+  closeModal();showToast('Mengalihkan ke WhatsApp...');
+}
+
+/* NAVBAR SCROLL */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+function initReveal(){document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));}
+
+/* TOAST */
+let tt;
+function showT
